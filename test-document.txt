@@ -1,0 +1,26 @@
+The Collaborative Document Annotation System
+
+This is a test document for the annotation system. The system allows multiple users to annotate documents in real-time.
+
+Key Features:
+1. Document Upload - Users can upload text and PDF files
+2. Real-time Collaboration - Multiple users can work simultaneously
+3. Text Selection - Select any portion of text to annotate
+4. Comment System - Add comments to selected text ranges
+5. Performance Optimization - Handles 1000+ annotations efficiently
+
+Technical Stack:
+- Frontend: React with Socket.IO client
+- Backend: Node.js with Express and Socket.IO
+- Database: MongoDB with optimized indexing
+- Real-time: WebSocket communication for instant updates
+
+This paragraph contains enough text to test the annotation feature. Users should be able to select any portion of this text and add their comments. The system will track the exact character positions and display the annotations to all connected users in real-time.
+
+Testing Instructions:
+Select any text in this document and add a comment. The annotation should appear in the sidebar on the right. Try selecting overlapping text ranges to test edge cases. The system prevents duplicate annotations from the same user on the same text range.
+
+Performance Considerations:
+The system is designed to handle large documents with thousands of annotations without UI lag. Annotations are indexed in MongoDB for fast retrieval. The frontend uses efficient rendering techniques to display annotations smoothly.
+
+End of test document.
