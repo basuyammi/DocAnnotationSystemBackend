@@ -9,7 +9,7 @@ export const register = async (req, res) => {
             return res.status(HTTP_STATUS.BAD_REQUEST).json({ message: 'Username and password are required.' });
         }
 
-        const { user, token } = await authService.register(username, password);
+        const { user, token } = await authService.registerUser(username, password);
         res.status(HTTP_STATUS.CREATED).json({ user, token });
     } catch (error) {
         console.error('Registration error:', error);
