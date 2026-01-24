@@ -4,7 +4,7 @@ import jwt from 'jsonwebtoken';
 
 export const registerUser = async (username, email, password) => {
     // Check if user exists by username OR email
-    const existingUser = await User.findOne({ $or: [{ username }, { email }] });
+    const existingUser = await User.findOne({email: email});
     if (existingUser) {
         throw new Error('Username or Email already exists');
     }
@@ -18,14 +18,11 @@ export const registerUser = async (username, email, password) => {
 
 export const loginUser = async (identifier, password) => {
     // Allow login with either username or email
-    const user = await User.findOne({
-        $or: [{ username: identifier }, { email: identifier }]
-    });
+    const user = await User.findOne({ email: identifier });
 
     if (!user) {
         throw new Error('Invalid credentials');
     }
-    console.log(user, identifier);
     
     const isMatch = await user.comparePassword(password);
     if (!isMatch) {

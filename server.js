@@ -45,7 +45,7 @@ mongoose.connect(process.env.MONGO_URI)
     // Create a dummy user if none exists for testing purposes
     User.findOne({ username: 'testuser' }).then(user => {
       if (!user) {
-        new User({ username: 'testuser', password: 'password' }).save();
+        new User({ username: 'testuser', email: "admin@gmail.com", password: 'password' }).save();
         console.log('Created dummy user: testuser');
       }
     });
