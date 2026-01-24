@@ -1,7 +1,6 @@
 
 import User from '../models/User.js';
 import jwt from 'jsonwebtoken';
-import bcrypt from 'bcryptjs';
 
 export const registerUser = async (username, email, password) => {
     // Check if user exists by username OR email
